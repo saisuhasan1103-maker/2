@@ -1,0 +1,26 @@
+import streamlit as st
+
+def preprocess_string(s):
+    return s.replace(" ", "").lower()
+
+def is_anagram(str1, str2):
+    return sorted(preprocess_string(str1)) == sorted(preprocess_string(str2))
+
+def main():
+    st.title("🔠 Anagram Validator (Sorting Method)")
+    st.write("This app checks if two words or phrases are anagrams or not.")
+
+    word1 = st.text_input("Enter the first word or phrase:")
+    word2 = st.text_input("Enter the second word or phrase:")
+
+    if st.button("Check"):
+        if word1 and word2:
+            if is_anagram(word1, word2):
+                st.success(f"✅ '{word1}' and '{word2}' are Anagrams!")
+            else:
+                st.error(f"❌ '{word1}' and '{word2}' are NOT Anagrams.")
+        else:
+            st.warning("Please enter both words or phrases!")
+
+if __name__ == "__main__":
+    main()
